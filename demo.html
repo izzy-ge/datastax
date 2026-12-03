@@ -1,133 +1,537 @@
-<div class="datastax-hero-wrapper" role="region" aria-label="IBM DataStax Real-Time Database and Vector Search Architecture Diagram">
-  <div class="datastax-hero-canvas">
-    
-    <!-- Background Grid & Depth Radiance -->
-    <div class="canvas-grid-layer" aria-hidden="true"></div>
-    <div class="canvas-glow-primary" aria-hidden="true"></div>
-    <div class="canvas-glow-ai" aria-hidden="true"></div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IBM DataStax Hero Visual Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       Page & Header Layout
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    <!-- Main Architectural Diagram SVG -->
-    <svg class="datastax-diagram-svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <!-- Gradients -->
-        <linearGradient id="streamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#0f62fe" stop-opacity="0.2"/>
-          <stop offset="50%" stop-color="#0043ce" stop-opacity="0.8"/>
-          <stop offset="100%" stop-color="#4589ff" stop-opacity="1"/>
-        </linearGradient>
+    body {
+      background-color: #161616;
+      color: #f4f4f4;
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 24px;
+    }
 
-        <linearGradient id="vectorRayGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#8a3ffc" stop-opacity="0.9"/>
-          <stop offset="100%" stop-color="#33b1ff" stop-opacity="0.2"/>
-        </linearGradient>
+    .demo-header {
+      width: 100%;
+      max-width: 1200px;
+      margin-bottom: 24px;
+    }
 
-        <linearGradient id="planeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#0f62fe" stop-opacity="0.12"/>
-          <stop offset="100%" stop-color="#8a3ffc" stop-opacity="0.03"/>
-        </linearGradient>
+    .demo-eyebrow {
+      font-size: 14px;
+      letter-spacing: 0.32px;
+      color: #78a9ff;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
 
-        <filter id="glowFilter" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="6" result="blur" />
-          <feComposite in="SourceGraphic" in2="blur" operator="over" />
-        </filter>
-      </defs>
+    .demo-title {
+      font-size: 32px;
+      font-weight: 300;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
 
-      <!-- Isometric Dimension Planes -->
-      <g class="layer-planes" opacity="0.85">
-        <polygon points="120,420 540,540 860,380 440,260" fill="url(#planeGrad)" stroke="#1f407a" stroke-width="1.5" stroke-dasharray="4 4" />
-        <polygon points="340,300 760,420 1080,260 660,140" fill="url(#planeGrad)" stroke="#4527a0" stroke-width="1.5" stroke-dasharray="4 4" />
-      </g>
+    .demo-title strong {
+      font-weight: 600;
+    }
 
-      <!-- Real-Time Data Ingest Streams (Cassandra NoSQL Engine) -->
-      <g class="layer-data-streams">
-        <path class="stream-path stream-fast" d="M 60,380 C 180,360 260,460 420,440 S 600,360 760,340" stroke="url(#streamGrad)" stroke-width="2.5" />
-        <path class="stream-path stream-slow" d="M 60,420 C 220,480 320,380 480,410 S 720,310 880,270" stroke="#0f62fe" stroke-width="1.5" stroke-opacity="0.6" />
-        <path class="stream-path stream-accent" d="M 120,470 C 280,500 400,430 560,390 S 840,240 1020,200" stroke="#33b1ff" stroke-width="1.5" stroke-opacity="0.5" stroke-dasharray="6 6" />
-      </g>
+    .demo-description {
+      font-size: 16px;
+      line-height: 1.5;
+      color: #c6c6c6;
+      max-width: 720px;
+    }
 
-      <!-- Distributed Storage Nodes (Horizontal Scale) -->
-      <g class="layer-storage-nodes">
-        <!-- Node 1 -->
-        <g class="storage-node" transform="translate(240, 430)">
-          <circle r="18" fill="#161616" stroke="#0f62fe" stroke-width="2" />
-          <circle class="pulse-ring" r="26" stroke="#0043ce" stroke-width="1" opacity="0.6" />
-          <circle r="6" fill="#4589ff" />
-        </g>
-        <!-- Node 2 -->
-        <g class="storage-node" transform="translate(420, 440)">
-          <circle r="22" fill="#161616" stroke="#0f62fe" stroke-width="2" />
-          <circle class="pulse-ring delay-1" r="32" stroke="#0043ce" stroke-width="1" opacity="0.6" />
-          <circle r="7" fill="#0043ce" />
-        </g>
-        <!-- Node 3 -->
-        <g class="storage-node" transform="translate(600, 360)">
-          <circle r="20" fill="#161616" stroke="#33b1ff" stroke-width="2" />
-          <circle class="pulse-ring delay-2" r="28" stroke="#33b1ff" stroke-width="1" opacity="0.6" />
-          <circle r="6" fill="#33b1ff" />
-        </g>
-      </g>
+    /* Controls for Aspect Ratio demo */
+    .demo-controls {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-top: 16px;
+      font-size: 13px;
+      color: #8d8d8d;
+    }
 
-      <!-- Vector Search Space & Semantic Coordinates -->
-      <g class="layer-vector-space" transform="translate(200, 20)">
-        <!-- Vector Search Radius / KNN Query Arc -->
-        <circle class="vector-radar" cx="520" cy="240" r="130" stroke="#8a3ffc" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.4" />
-        <circle class="vector-radar-inner" cx="520" cy="240" r="70" stroke="#be95ff" stroke-width="1" opacity="0.6" />
+    .aspect-btn {
+      background: #262626;
+      border: 1px solid #525252;
+      color: #f4f4f4;
+      padding: 6px 14px;
+      border-radius: 2px;
+      cursor: pointer;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      transition: all 0.2s ease;
+    }
 
-        <!-- Query Vector Origin -->
-        <g class="query-vector" transform="translate(520, 240)">
-          <polygon points="0,-12 10,8 -10,8" fill="#a56eff" filter="url(#glowFilter)" />
-          <circle r="3" fill="#ffffff" />
-        </g>
+    .aspect-btn:hover {
+      background: #393939;
+    }
 
-        <!-- Similarity Rays & Distance Vectors -->
-        <line class="similarity-ray ray-1" x1="520" y1="240" x2="430" y2="180" stroke="url(#vectorRayGrad)" stroke-width="2" stroke-linecap="round" />
-        <line class="similarity-ray ray-2" x1="520" y1="240" x2="600" y2="170" stroke="url(#vectorRayGrad)" stroke-width="2" stroke-linecap="round" />
-        <line class="similarity-ray ray-3" x1="520" y1="240" x2="570" y2="310" stroke="url(#vectorRayGrad)" stroke-width="2" stroke-linecap="round" />
-        <line class="similarity-ray ray-4" x1="520" y1="240" x2="450" y2="290" stroke="url(#vectorRayGrad)" stroke-width="1.5" stroke-dasharray="3 3" />
+    .aspect-btn.active {
+      background: #0f62fe;
+      border-color: #0f62fe;
+    }
 
-        <!-- High-Dimensional Vector Embeddings (Clustered Data) -->
-        <circle class="vector-point point-matched" cx="430" cy="180" r="7" fill="#be95ff" filter="url(#glowFilter)" />
-        <circle class="vector-point point-matched" cx="600" cy="170" r="6" fill="#be95ff" filter="url(#glowFilter)" />
-        <circle class="vector-point point-matched" cx="570" cy="310" r="5" fill="#be95ff" />
-        <circle class="vector-point" cx="450" cy="290" r="4" fill="#6929c4" />
+    /* ==========================================================================
+       IBM DataStax Hero Visual Component
+       ========================================================================== */
+    :root {
+      --hero-aspect-ratio: 21 / 9;
+      --hero-min-height: 380px;
+      --hero-max-height: 560px;
+      --hero-border-radius: 4px;
 
-        <circle class="vector-point outlier" cx="370" cy="140" r="3.5" fill="#491d8b" />
-        <circle class="vector-point outlier" cx="660" cy="290" r="3" fill="#491d8b" />
-        <circle class="vector-point outlier" cx="340" cy="270" r="3.5" fill="#491d8b" />
-        <circle class="vector-point outlier" cx="630" cy="110" r="4" fill="#491d8b" />
-      </g>
+      --cds-gray-100: #161616;
+      --cds-gray-90:  #262626;
+      --cds-gray-80:  #393939;
+      --cds-gray-70:  #525252;
+      --cds-blue-60:  #0f62fe;
+      --cds-blue-50:  #0043ce;
+      --cds-blue-40:  #4589ff;
+      --cds-cyan-40:  #33b1ff;
+      --cds-purple-60:#8a3ffc;
+      --cds-purple-40:#be95ff;
+      --cds-text-01:  #f4f4f4;
+      --cds-text-02:  #c6c6c6;
 
-      <!-- AI Retrieval & Context Handoff Stream (Sub-5ms RAG) -->
-      <g class="layer-context-output">
-        <path class="context-conduit" d="M 720,260 C 820,220 900,160 1060,130" stroke="#33b1ff" stroke-width="2.5" stroke-linecap="round" filter="url(#glowFilter)" />
-        <path class="context-conduit-glow" d="M 720,260 C 820,220 900,160 1060,130" stroke="#ffffff" stroke-width="1" stroke-dasharray="10 30" />
+      --ibm-font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --ibm-font-mono: 'IBM Plex Mono', Menlo, Consolas, Monaco, monospace;
+    }
 
-        <!-- Target Endpoint: AI App / Agent Context -->
-        <g class="agent-target" transform="translate(1060, 130)">
-          <rect x="-24" y="-24" width="48" height="48" rx="8" fill="#161616" stroke="#33b1ff" stroke-width="2" />
-          <path d="M -8,-8 L 8,0 L -8,8 Z" fill="#33b1ff" />
-          <circle class="target-ping" r="32" stroke="#33b1ff" stroke-width="1.5" opacity="0.4" />
-        </g>
-      </g>
-    </svg>
+    .datastax-hero-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      box-sizing: border-box;
+      background-color: var(--cds-gray-100);
+      border: 1px solid var(--cds-gray-80);
+      border-radius: var(--hero-border-radius);
+      overflow: hidden;
+    }
 
-    <!-- Overlay Badges / Telemetry Chips -->
-    <div class="telemetry-badge badge-left" aria-hidden="true">
-      <span class="status-dot live-pulse"></span>
-      <span class="badge-label">Low-latency Ingest</span>
-      <span class="badge-metric">&lt; 5ms</span>
+    .datastax-hero-canvas {
+      position: relative;
+      width: 100%;
+      aspect-ratio: var(--hero-aspect-ratio);
+      min-height: var(--hero-min-height);
+      max-height: var(--hero-max-height);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 75% 35%, rgba(138, 63, 252, 0.12) 0%, transparent 45%),
+                  radial-gradient(circle at 25% 65%, rgba(15, 98, 254, 0.15) 0%, transparent 50%),
+                  var(--cds-gray-100);
+      transition: aspect-ratio 0.3s ease;
+    }
+
+    .canvas-grid-layer {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      background-position: center center;
+      pointer-events: none;
+    }
+
+    .canvas-glow-primary {
+      position: absolute;
+      left: 15%;
+      bottom: 10%;
+      width: 320px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(15, 98, 254, 0.25) 0%, transparent 70%);
+      filter: blur(40px);
+      pointer-events: none;
+    }
+
+    .canvas-glow-ai {
+      position: absolute;
+      right: 20%;
+      top: 15%;
+      width: 380px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(138, 63, 252, 0.2) 0%, transparent 70%);
+      filter: blur(50px);
+      pointer-events: none;
+    }
+
+    .datastax-diagram-svg {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      z-index: 1;
+    }
+
+    .stream-path {
+      stroke-dasharray: 8 6;
+      animation: streamFlow 25s linear infinite;
+    }
+
+    .stream-slow {
+      animation-duration: 35s;
+    }
+
+    .stream-accent {
+      animation: streamFlowReverse 20s linear infinite;
+    }
+
+    @keyframes streamFlow {
+      from { stroke-dashoffset: 400; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes streamFlowReverse {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 400; }
+    }
+
+    .pulse-ring {
+      transform-origin: center;
+      animation: nodePulse 3s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+    }
+
+    .pulse-ring.delay-1 {
+      animation-delay: 1s;
+    }
+
+    .pulse-ring.delay-2 {
+      animation-delay: 2s;
+    }
+
+    @keyframes nodePulse {
+      0% { transform: scale(0.8); opacity: 0.8; }
+      70% { transform: scale(1.4); opacity: 0; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+
+    .vector-radar {
+      transform-origin: 520px 240px;
+      animation: radarRotate 18s linear infinite;
+    }
+
+    .vector-radar-inner {
+      transform-origin: 520px 240px;
+      animation: radarRotate 12s linear infinite reverse;
+    }
+
+    @keyframes radarRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .similarity-ray {
+      animation: rayShimmer 3.5s ease-in-out infinite alternate;
+    }
+
+    .ray-2 { animation-delay: 0.8s; }
+    .ray-3 { animation-delay: 1.6s; }
+
+    @keyframes rayShimmer {
+      0% { opacity: 0.3; stroke-width: 1.5px; }
+      100% { opacity: 1; stroke-width: 2.8px; }
+    }
+
+    .point-matched {
+      animation: vectorMatchBlink 2.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes vectorMatchBlink {
+      0% { transform: scale(0.9); opacity: 0.7; }
+      100% { transform: scale(1.2); opacity: 1; }
+    }
+
+    .target-ping {
+      transform-origin: 0 0;
+      animation: nodePulse 2.4s ease-out infinite;
+    }
+
+    .context-conduit-glow {
+      animation: streamFlowReverse 8s linear infinite;
+    }
+
+    .telemetry-badge {
+      position: absolute;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background: rgba(22, 22, 22, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--cds-gray-70);
+      border-radius: 16px;
+      color: var(--cds-text-01);
+      font-family: var(--ibm-font-sans);
+      font-size: 12px;
+      letter-spacing: 0.16px;
+      pointer-events: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .badge-left {
+      left: 24px;
+      bottom: 24px;
+    }
+
+    .badge-center {
+      left: 50%;
+      transform: translateX(-50%);
+      top: 20px;
+    }
+
+    .badge-right {
+      right: 24px;
+      top: 24px;
+    }
+
+    .badge-metric {
+      font-family: var(--ibm-font-mono);
+      font-size: 11px;
+      color: var(--cds-text-02);
+      padding-left: 4px;
+      border-left: 1px solid var(--cds-gray-70);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .live-pulse {
+      background-color: var(--cds-blue-40);
+      box-shadow: 0 0 8px var(--cds-blue-40);
+    }
+
+    .vector-pulse {
+      background-color: var(--cds-purple-40);
+      box-shadow: 0 0 8px var(--cds-purple-40);
+    }
+
+    .ai-pulse {
+      background-color: var(--cds-cyan-40);
+      box-shadow: 0 0 8px var(--cds-cyan-40);
+    }
+
+    @media (max-width: 1024px) {
+      :root {
+        --hero-aspect-ratio: 16 / 9;
+        --hero-min-height: 320px;
+      }
+      .telemetry-badge {
+        padding: 4px 8px;
+        font-size: 11px;
+      }
+    }
+
+    @media (max-width: 672px) {
+      :root {
+        --hero-aspect-ratio: 4 / 3;
+        --hero-min-height: 280px;
+      }
+      .badge-center {
+        display: none;
+      }
+      .badge-left {
+        bottom: 12px;
+        left: 12px;
+      }
+      .badge-right {
+        top: 12px;
+        right: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stream-path,
+      .pulse-ring,
+      .vector-radar,
+      .vector-radar-inner,
+      .similarity-ray,
+      .point-matched,
+      .target-ping,
+      .context-conduit-glow {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="demo-header">
+    <div class="demo-eyebrow">Concept Preview</div>
+    <h1 class="demo-title"><strong>IBM DataStax</strong> &bull; Leadspace Hero Visual</h1>
+    <p class="demo-description">
+      An abstract SVG &amp; CSS architecture visual illustrating real-time data ingestion, distributed database nodes, and high-dimensional vector search feeding context to AI applications.
+    </p>
+
+    <div class="demo-controls">
+      <span>Adjust Aspect Ratio:</span>
+      <button class="aspect-btn active" onclick="setAspect('21 / 9', this)">21:9 (Ultrawide)</button>
+      <button class="aspect-btn" onclick="setAspect('16 / 9', this)">16:9 (Standard)</button>
+      <button class="aspect-btn" onclick="setAspect('2 / 1', this)">2:1 (Leadspace)</button>
+      <button class="aspect-btn" onclick="setAspect('4 / 3', this)">4:3 (Compact)</button>
     </div>
+  </header>
 
-    <div class="telemetry-badge badge-center" aria-hidden="true">
-      <span class="status-dot vector-pulse"></span>
-      <span class="badge-label">Vector Index</span>
-      <span class="badge-metric">HNSW / Cosine</span>
-    </div>
+  <!-- The Hero Component -->
+  <div class="datastax-hero-wrapper" role="region" aria-label="IBM DataStax Real-Time Database and Vector Search Architecture Diagram">
+    <div class="datastax-hero-canvas" id="heroCanvas">
+      
+      <!-- Background Grid & Depth Radiance -->
+      <div class="canvas-grid-layer" aria-hidden="true"></div>
+      <div class="canvas-glow-primary" aria-hidden="true"></div>
+      <div class="canvas-glow-ai" aria-hidden="true"></div>
 
-    <div class="telemetry-badge badge-right" aria-hidden="true">
-      <span class="status-dot ai-pulse"></span>
-      <span class="badge-label">RAG & Agent Context</span>
-      <span class="badge-metric">Active</span>
+      <!-- Main Architectural Diagram SVG -->
+      <svg class="datastax-diagram-svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Gradients -->
+          <linearGradient id="streamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#0f62fe" stop-opacity="0.2"/>
+            <stop offset="50%" stop-color="#0043ce" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#4589ff" stop-opacity="1"/>
+          </linearGradient>
+
+          <linearGradient id="vectorRayGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#8a3ffc" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#33b1ff" stop-opacity="0.2"/>
+          </linearGradient>
+
+          <linearGradient id="planeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0f62fe" stop-opacity="0.12"/>
+            <stop offset="100%" stop-color="#8a3ffc" stop-opacity="0.03"/>
+          </linearGradient>
+
+          <filter id="glowFilter" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="6" result="blur" />
+            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+          </filter>
+        </defs>
+
+        <!-- Isometric Dimension Planes -->
+        <g class="layer-planes" opacity="0.85">
+          <polygon points="120,420 540,540 860,380 440,260" fill="url(#planeGrad)" stroke="#1f407a" stroke-width="1.5" stroke-dasharray="4 4" />
+          <polygon points="340,300 760,420 1080,260 660,140" fill="url(#planeGrad)" stroke="#4527a0" stroke-width="1.5" stroke-dasharray="4 4" />
+        </g>
+
+        <!-- Real-Time Data Ingest Streams (Cassandra NoSQL Engine) -->
+        <g class="layer-data-streams">
+          <path class="stream-path stream-fast" d="M 60,380 C 180,360 260,460 420,440 S 600,360 760,340" stroke="url(#streamGrad)" stroke-width="2.5" />
+          <path class="stream-path stream-slow" d="M 60,420 C 220,480 320,380 480,410 S 720,310 880,270" stroke="#0f62fe" stroke-width="1.5" stroke-opacity="0.6" />
+          <path class="stream-path stream-accent" d="M 120,470 C 280,500 400,430 560,390 S 840,240 1020,200" stroke="#33b1ff" stroke-width="1.5" stroke-opacity="0.5" stroke-dasharray="6 6" />
+        </g>
+
+        <!-- Distributed Storage Nodes (Horizontal Scale) -->
+        <g class="layer-storage-nodes">
+          <g class="storage-node" transform="translate(240, 430)">
+            <circle r="18" fill="#161616" stroke="#0f62fe" stroke-width="2" />
+            <circle class="pulse-ring" r="26" stroke="#0043ce" stroke-width="1" opacity="0.6" />
+            <circle r="6" fill="#4589ff" />
+          </g>
+          <g class="storage-node" transform="translate(420, 440)">
+            <circle r="22" fill="#161616" stroke="#0f62fe" stroke-width="2" />
+            <circle class="pulse-ring delay-1" r="32" stroke="#0043ce" stroke-width="1" opacity="0.6" />
+            <circle r="7" fill="#0043ce" />
+          </g>
+          <g class="storage-node" transform="translate(600, 360)">
+            <circle r="20" fill="#161616" stroke="#33b1ff" stroke-width="2" />
+            <circle class="pulse-ring delay-2" r="28" stroke="#33b1ff" stroke-width="1" opacity="0.6" />
+            <circle r="6" fill="#33b1ff" />
+          </g>
+        </g>
+
+        <!-- Vector Search Space & Semantic Coordinates -->
+        <g class="layer-vector-space" transform="translate(200, 20)">
+          <circle class="vector-radar" cx="520" cy="240" r="130" stroke="#8a3ffc" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.4" />
+          <circle class="vector-radar-inner" cx="520" cy="240" r="70" stroke="#be95ff" stroke-width="1" opacity="0.6" />
+
+          <g class="query-vector" transform="translate(520, 240)">
+            <polygon points="0,-12 10,8 -10,8" fill="#a56eff" filter="url(#glowFilter)" />
+            <circle r="3" fill="#ffffff" />
+          </g>
+
+          <line class="similarity-ray ray-1" x1="520" y1="240" x2="430" y2="180" stroke="url(#vectorRayGrad)" stroke-width="2" stroke-linecap="round" />
+          <line class="similarity-ray ray-2" x1="520" y1="240" x2="600" y2="170" stroke="url(#vectorRayGrad)" stroke-width="2" stroke-linecap="round" />
+          <line class="similarity-ray ray-3" x1="520" y1="240" x2="570" y2="310" stroke="url(#vectorRayGrad)" stroke-width="2" stroke-linecap="round" />
+          <line class="similarity-ray ray-4" x1="520" y1="240" x2="450" y2="290" stroke="url(#vectorRayGrad)" stroke-width="1.5" stroke-dasharray="3 3" />
+
+          <circle class="vector-point point-matched" cx="430" cy="180" r="7" fill="#be95ff" filter="url(#glowFilter)" />
+          <circle class="vector-point point-matched" cx="600" cy="170" r="6" fill="#be95ff" filter="url(#glowFilter)" />
+          <circle class="vector-point point-matched" cx="570" cy="310" r="5" fill="#be95ff" />
+          <circle class="vector-point" cx="450" cy="290" r="4" fill="#6929c4" />
+
+          <circle class="vector-point outlier" cx="370" cy="140" r="3.5" fill="#491d8b" />
+          <circle class="vector-point outlier" cx="660" cy="290" r="3" fill="#491d8b" />
+          <circle class="vector-point outlier" cx="340" cy="270" r="3.5" fill="#491d8b" />
+          <circle class="vector-point outlier" cx="630" cy="110" r="4" fill="#491d8b" />
+        </g>
+
+        <!-- AI Retrieval & Context Stream -->
+        <g class="layer-context-output">
+          <path class="context-conduit" d="M 720,260 C 820,220 900,160 1060,130" stroke="#33b1ff" stroke-width="2.5" stroke-linecap="round" filter="url(#glowFilter)" />
+          <path class="context-conduit-glow" d="M 720,260 C 820,220 900,160 1060,130" stroke="#ffffff" stroke-width="1" stroke-dasharray="10 30" />
+
+          <g class="agent-target" transform="translate(1060, 130)">
+            <rect x="-24" y="-24" width="48" height="48" rx="8" fill="#161616" stroke="#33b1ff" stroke-width="2" />
+            <path d="M -8,-8 L 8,0 L -8,8 Z" fill="#33b1ff" />
+            <circle class="target-ping" r="32" stroke="#33b1ff" stroke-width="1.5" opacity="0.4" />
+          </g>
+        </g>
+      </svg>
+
+      <!-- Overlay Badges -->
+      <div class="telemetry-badge badge-left" aria-hidden="true">
+        <span class="status-dot live-pulse"></span>
+        <span class="badge-label">Low-latency Ingest</span>
+        <span class="badge-metric">&lt; 5ms</span>
+      </div>
+
+      <div class="telemetry-badge badge-center" aria-hidden="true">
+        <span class="status-dot vector-pulse"></span>
+        <span class="badge-label">Vector Index</span>
+        <span class="badge-metric">HNSW / Cosine</span>
+      </div>
+
+      <div class="telemetry-badge badge-right" aria-hidden="true">
+        <span class="status-dot ai-pulse"></span>
+        <span class="badge-label">RAG &amp; Agent Context</span>
+        <span class="badge-metric">Active</span>
+      </div>
     </div>
   </div>
-</div>
+
+  <script>
+    function setAspect(ratio, btn) {
+      document.getElementById('heroCanvas').style.aspectRatio = ratio;
+      document.querySelectorAll('.aspect-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
